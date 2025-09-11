@@ -4,7 +4,7 @@ from math import ceil
 from typing import Generator
 
 from src.database.models import GameAssociation
-from src.database.operations import read_player_association
+from src.game.service import read_player_association
 
 
 class GameClock:

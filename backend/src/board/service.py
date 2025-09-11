@@ -2,8 +2,8 @@ import math
 from random import shuffle
 from typing import List
 
+from src.game.service import update_model
 from src.database.models import GameAssociation
-from src.database.operations import update_model
 
 type GameBoard = List[List[str | None]]
 

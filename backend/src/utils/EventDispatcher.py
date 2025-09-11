@@ -24,7 +24,9 @@ class EventsDispatcher:
         handler: Callable,
         model: type[GameEvent] = GameEvent,
     ):
-        logger.info(f"Registering handler for {event_type}, {handler.__name__, model.__name__}")
+        logger.info(
+            f"Registering handler for {event_type}, {handler.__name__, model.__name__}"
+        )
         if event_type in self._handlers_registry:
             raise RuntimeError(
                 f"Event handler for '{event_type}' is already registered"

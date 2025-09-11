@@ -1,6 +1,6 @@
 from datetime import datetime
 import json
-from typing import Dict, List, Literal, Optional
+from typing import Dict, Iterable, List, Literal, Optional
 from pydantic import field_serializer
 from sqlmodel import Field, SQLModel
 from uuid import uuid4
@@ -77,4 +77,4 @@ class Game(_GameData, table=True):
 
 
 class GameDetails(_GameData):
-    state: list[GameAssociation]
+    state: Iterable[GameAssociation]

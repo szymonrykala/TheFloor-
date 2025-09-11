@@ -4,9 +4,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import SQLModel
-from src.utils.filesystem import get_frontend_build_path, get_root_folder
+from src.utils.filesystem import get_frontend_build_path
 from src.database.engine import engine
-from src.routes import ws, categories, game, views
+
+from src.categories.controler import router as categories_router
+from src.images.controler import router as images_router
+from src.game.controller import router as games_router
+from src.frontend.controller import router as views_router
 
 
 @asynccontextmanager
@@ -20,13 +24,13 @@ app = FastAPI(
     title="The Floor", lifespan=lifespan, servers=[{"url": "http://127.0.0.1:8000"}]
 )
 
-api_v1 = APIRouter(prefix="/api/v1")
+api_v1 = APIRouter(prefix="/api/v1", tags=["v1"])
 
-api_v1.include_router(game)
-api_v1.include_router(categories)
-api_v1.include_router(ws)
+api_v1.include_router(games_router)
+api_v1.include_router(categories_router)
+api_v1.include_router(images_router)
 
-app.include_router(views)
+app.include_router(views_router)
 app.include_router(api_v1)
 
 origins = [
@@ -49,5 +53,5 @@ app.mount("/assets", StaticFiles(directory=static_root), name="assets")
 
 
 @app.get("/")
-def regirect_to_app():
-    return RedirectResponse(views.prefix)
+def redirect_to_app():
+    return RedirectResponse(views_router.prefix)

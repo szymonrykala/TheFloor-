@@ -21,9 +21,7 @@ def db_session(db_engine):
         session.rollback()
 
 
-def create_mock_game_associations(
-    session: Session, count: int
-) -> List:
+def create_mock_game_associations(session: Session, count: int) -> List:
     from src.database.models import GameAssociation
 
     players = []

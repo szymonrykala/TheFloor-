@@ -3,12 +3,9 @@ import asyncio
 from copy import copy
 from typing import Generator, Optional
 from fastapi import WebSocket
+from src.game.service import read_game_associations, update_model
 from src.utils.Player import Player, PlayersGen
-from src.database.operations import (
-    category_questions_generator,
-    read_game_associations,
-    update_model,
-)
+from src.questions.service import category_questions_generator
 
 from src.events.main import (
     ClockSetPayload,
