@@ -1,10 +1,8 @@
 from asyncio import iscoroutinefunction
 from inspect import getfullargspec
-
 from typing import Callable, Dict, Tuple
 
 from fastapi import WebSocket
-
 from src.controllers.ws import WSManager
 from src.events.main import EventType, GameEvent
 from src.logger import logger

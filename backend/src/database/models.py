@@ -1,10 +1,10 @@
-from datetime import datetime
 import json
+from datetime import datetime
 from typing import Dict, Iterable, List, Literal, Optional
-from pydantic import field_serializer
-from sqlmodel import Field, SQLModel
 from uuid import uuid4
 
+from pydantic import field_serializer
+from sqlmodel import Field, SQLModel
 from src.utils.converters import XYPoint, convert_xy_points
 
 

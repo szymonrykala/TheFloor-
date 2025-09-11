@@ -1,7 +1,7 @@
 import os
+
 from fastapi import APIRouter
 from fastapi.responses import FileResponse
-
 from src.utils.filesystem import get_frontend_build_path
 
 router = APIRouter(prefix="/app")

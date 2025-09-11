@@ -1,8 +1,7 @@
 from typing import Set
-from fastapi import WebSocket
 
-from src.events.main import ErrorEvent, ErrorPayload
-from src.events.main import GameEvent
+from fastapi import WebSocket
+from src.events.main import ErrorEvent, ErrorPayload, GameEvent
 from src.logger import logger
 
 

@@ -1,9 +1,8 @@
 from typing import Iterable, Literal, Tuple
+
 from pydantic import BaseModel
-
-from src.utils.Player import Player
 from src.database.models import GameAssociation
-
+from src.utils.Player import Player
 
 type EventType = Literal[
     "ERROR",

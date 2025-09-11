@@ -1,8 +1,8 @@
 from fastapi import APIRouter
 from fastapi.responses import FileResponse
 from src.exceptions.http import HttpNotFound
-from .service import get_image_path
 
+from .service import get_image_path
 
 router = APIRouter(prefix="", tags=["images"])
 

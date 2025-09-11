@@ -1,16 +1,15 @@
 from functools import cache
 from json import JSONDecodeError
+
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
-
-from src.exceptions.ws import AppWSException
 from src.controllers.game import Game
-from src.utils.EventDispatcher import EventsDispatcher
-from src.game.context import game_context
-from src.events.main import GameEvent, PlayersDuelEvent
 from src.controllers.ws import WSManager
-from src.logger import logger
+from src.events.main import GameEvent, PlayersDuelEvent
+from src.exceptions.ws import AppWSException
+from src.game.context import game_context
 from src.game.controller import router
-
+from src.logger import logger
+from src.utils.EventDispatcher import EventsDispatcher
 
 ws_manager = WSManager()
 

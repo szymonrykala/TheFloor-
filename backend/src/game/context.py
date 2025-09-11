@@ -1,11 +1,10 @@
 from contextlib import contextmanager
 from typing import Dict, Generator
 
-from src.game.service import read_game
-from src.exceptions.http import HttpNotFound
-from src.controllers.ws import WSManager
 from src.controllers.game import Game
-
+from src.controllers.ws import WSManager
+from src.exceptions.http import HttpNotFound
+from src.game.service import read_game
 
 _games_instances: Dict[str, Game] = {}
 

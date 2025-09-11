@@ -1,10 +1,11 @@
 from typing import Optional, Sequence
+
 from sqlalchemy import Executable
-from sqlmodel import SQLModel, Session, delete, select
+from sqlmodel import Session, SQLModel, delete, select
 from src.database.engine import engine
+from src.database.models import Game, GameAssociation, GameDetails
 from src.exceptions.http import HttpNotFound
 from src.game.models import RCreatePlayerAssociation
-from src.database.models import Game, GameAssociation, GameDetails
 
 
 def update_model(obj: SQLModel):

@@ -1,10 +1,11 @@
+from functools import singledispatch
 from random import shuffle
 from typing import Generator, Iterable
-from src.database.models import Question
+
 from sqlmodel import Session, delete, select
 from src.database.engine import engine
+from src.database.models import Question
 from src.questions.models import CreateQuestionRequest
-from functools import singledispatch
 
 
 def __save(questions: Iterable[Question]):

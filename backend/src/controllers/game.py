@@ -1,24 +1,25 @@
-from asyncio import sleep
 import asyncio
+from asyncio import sleep
 from copy import copy
 from typing import Generator, Optional
-from fastapi import WebSocket
-from src.game.service import read_game_associations, update_model
-from src.utils.Player import Player, PlayersGen
-from src.questions.service import category_questions_generator
 
+from fastapi import WebSocket
+from src.controllers.ws import WSManager
+from src.database.models import Game as GameModel
+from src.database.models import GameAssociation, Question
 from src.events.main import (
     ClockSetPayload,
-    GameFinishedPayload,
-    PlayerTimeOutPayload,
-    PlayersDuelEndPayload,
-    QuestionPayload,
     GameEvent,
+    GameFinishedPayload,
+    PlayersDuelEndPayload,
     PlayersDuelPayload,
+    PlayerTimeOutPayload,
+    QuestionPayload,
 )
-from src.controllers.ws import WSManager
-from src.database.models import Game as GameModel, GameAssociation, Question
+from src.game.service import read_game_associations, update_model
 from src.logger import logger
+from src.questions.service import category_questions_generator
+from src.utils.Player import Player, PlayersGen
 
 
 class Game:

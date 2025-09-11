@@ -1,9 +1,9 @@
 import json
 from typing import List
-import pytest
-from sqlmodel import SQLModel, Session, create_engine
 
-from src.controllers.board import initiate_board, create_current_board
+import pytest
+from sqlmodel import Session, SQLModel, create_engine
+from src.controllers.board import create_current_board, initiate_board
 
 
 @pytest.fixture(scope="function")

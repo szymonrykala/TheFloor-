@@ -1,9 +1,10 @@
 from http import HTTPStatus
 from typing import Sequence
-from src.database.models import Category
-from fastapi import APIRouter
-from .service import read_all_categories, reload_categories_from_disk
 
+from fastapi import APIRouter
+from src.database.models import Category
+
+from .service import read_all_categories, reload_categories_from_disk
 
 router = APIRouter(prefix="/categories", tags=["categories"])
 

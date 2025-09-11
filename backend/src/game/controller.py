@@ -1,22 +1,23 @@
-from http import HTTPStatus
 import json
+from http import HTTPStatus
 from typing import Sequence
-from fastapi import APIRouter, Response
 
-from src.utils.randomization import randomize_player
+from fastapi import APIRouter, Response
 from src.board import service as board_service
-from src.exceptions.http import HttpNotFound, HttpForbidden
-from src.database.models import Game, GameDetails, GameAssociation
+from src.database.models import Game, GameAssociation, GameDetails
+from src.exceptions.http import HttpForbidden, HttpNotFound
+from src.utils.randomization import randomize_player
+
 from .models import RCreateGame, RCreatePlayerAssociation
 from .service import (
-    create_game_item,
-    read_game,
-    read_games,
-    read_game_details,
-    read_game_associations,
-    delete_whole_game,
-    remove_game_association,
     create_game_association,
+    create_game_item,
+    delete_whole_game,
+    read_game,
+    read_game_associations,
+    read_game_details,
+    read_games,
+    remove_game_association,
     update_model,
 )
 
