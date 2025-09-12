@@ -3,7 +3,7 @@ from typing import Generator
 import pytest
 from faker import Faker
 from sqlmodel import Session, SQLModel, create_engine, delete
-from src.database import models
+from src.database import entities
 from src.utils.filesystem import get_resources_path
 from tests import faketories
 
@@ -20,10 +20,10 @@ def db(db_engine) -> Generator[Session]:
     with Session(db_engine) as session:
         yield session
 
-        session.exec(delete(models.Question))  # type: ignore
-        session.exec(delete(models.Category))  # type: ignore
-        session.exec(delete(models.GameAssociation))  # type: ignore
-        session.exec(delete(models.Game))  # type: ignore
+        session.exec(delete(entities.Question))  # type: ignore
+        session.exec(delete(entities.Category))  # type: ignore
+        session.exec(delete(entities.GameAssociation))  # type: ignore
+        session.exec(delete(entities.Game))  # type: ignore
         session.commit()
 
 

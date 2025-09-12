@@ -1,10 +1,10 @@
 import factory
-from src.database import models
+from src.database import entities
 
 
 class QuestionFactory(factory.Factory):
     class Meta:
-        model = models.Question
+        model = entities.Question
 
     category_name = factory.Faker("domain_name")
     answer = factory.Faker("word")
@@ -13,7 +13,7 @@ class QuestionFactory(factory.Factory):
 
 class CategoryFactory(factory.Factory):
     class Meta:
-        model = models.Category
+        model = entities.Category
 
     name = factory.Faker("domain_name")
     description = factory.Faker("sentence")

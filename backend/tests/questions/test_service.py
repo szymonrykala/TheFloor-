@@ -1,7 +1,7 @@
 from typing import Generator
 
 from sqlmodel import Session, select
-from src.database.models import Question
+from src.database.entities import Question
 from src.questions.models import CreateQuestionRequest
 from src.questions.service import (
     create_question,

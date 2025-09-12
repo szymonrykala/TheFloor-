@@ -6,7 +6,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import SQLModel
 from src.categories.controller import router as categories_router
-from src.database.engine import engine
+from src.database.core import engine
 from src.frontend.controller import router as views_router
 from src.game.controller import router as games_router
 from src.images.controller import router as images_router

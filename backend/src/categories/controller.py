@@ -2,8 +2,8 @@ from http import HTTPStatus
 from typing import Iterable
 
 from fastapi import APIRouter
-from src.database.engine import DbSession
-from src.database.models import Category
+from src.database.core import DbSession
+from src.database.entities import Category
 
 from .service import read_all_categories, reload_categories_from_disk
 

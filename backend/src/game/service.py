@@ -2,8 +2,8 @@ from typing import Iterable, Optional
 
 from sqlalchemy import Executable
 from sqlmodel import Session, SQLModel, delete, select
-from src.database.engine import engine
-from src.database.models import Game, GameAssociation, GameDetails
+from src.database.core import engine
+from src.database.entities import Game, GameAssociation, GameDetails
 from src.exceptions.http import HttpNotFound
 from src.game.models import RCreatePlayerAssociation
 

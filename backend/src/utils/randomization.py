@@ -1,7 +1,7 @@
 import random
 from typing import Iterable
 
-from src.database.models import GameAssociation
+from src.database.entities import GameAssociation
 
 
 def randomize_player(players: Iterable[GameAssociation]) -> GameAssociation:

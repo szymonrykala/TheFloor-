@@ -2,7 +2,7 @@ from collections import namedtuple
 from functools import total_ordering
 from typing import List
 
-from src.database.models import GameAssociation
+from src.database.entities import GameAssociation
 from src.utils.converters import convert_xy_points
 
 XYPoint = namedtuple("XYPoint", "x", "y")

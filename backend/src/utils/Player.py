@@ -3,7 +3,7 @@ from copy import copy
 from math import ceil
 from typing import Generator
 
-from src.database.models import GameAssociation
+from src.database.entities import GameAssociation
 from src.game.service import read_player_association
 
 

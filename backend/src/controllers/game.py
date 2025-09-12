@@ -6,8 +6,8 @@ from typing import Generator, Optional
 from fastapi import WebSocket
 from sqlmodel import Session
 from src.controllers.ws import WSManager
-from src.database.models import Game as GameModel
-from src.database.models import GameAssociation, Question
+from src.database.entities import Game as GameModel
+from src.database.entities import GameAssociation, Question
 from src.events.main import (
     ClockSetPayload,
     GameEvent,

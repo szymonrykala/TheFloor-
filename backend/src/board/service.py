@@ -3,7 +3,7 @@ from random import shuffle
 from typing import List
 
 from sqlmodel import Session
-from src.database.models import GameAssociation
+from src.database.entities import GameAssociation
 from src.game.service import update_model
 
 type GameBoard = List[List[str | None]]

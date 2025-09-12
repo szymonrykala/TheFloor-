@@ -4,8 +4,8 @@ from typing import Iterable
 
 from fastapi import APIRouter, Response
 from src.board import service as board_service
-from src.database.engine import DbSession
-from src.database.models import Game, GameAssociation, GameDetails
+from src.database.core import DbSession
+from src.database.entities import Game, GameAssociation, GameDetails
 from src.exceptions.http import HttpForbidden, HttpNotFound
 from src.utils.randomization import randomize_player
 

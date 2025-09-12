@@ -4,7 +4,7 @@ from typing import Iterable
 
 from sqlmodel import Session, delete, select
 from src.categories.model import CreateCategoryRequest
-from src.database.models import Category
+from src.database.entities import Category
 from src.questions import service as questions_service
 from src.questions.models import CreateQuestionRequest
 from src.utils.filesystem import get_resources_path

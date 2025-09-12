@@ -2,7 +2,7 @@ from random import shuffle
 from typing import Generator, Iterable
 
 from sqlmodel import Session, delete, select
-from src.database.models import Question
+from src.database.entities import Question
 from src.questions.models import CreateQuestionRequest
 
 
