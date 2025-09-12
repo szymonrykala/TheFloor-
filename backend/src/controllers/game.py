@@ -94,7 +94,9 @@ class Game:
         await self.ws_manager.send_event(
             GameEvent(
                 type="CLOCK_SET",
-                payload=ClockSetPayload.from_players(self.next_player_generator.items),
+                payload=ClockSetPayload.from_players(
+                    self.next_player_generator.items
+                ),
             )
         )
 
@@ -107,7 +109,11 @@ class Game:
         asyncio.create_task(self.run_clock_sync())
 
     async def send_next_question_event(self):
-        if self.duel_started and self.current_answering_player and self.duel_questions:
+        if (
+            self.duel_started
+            and self.current_answering_player
+            and self.duel_questions
+        ):
             question = next(self.duel_questions)
 
             await self.ws_manager.send_event(

@@ -29,7 +29,9 @@ class WSManager:
         data = await websocket.receive_json()
         return model(**data)
 
-    async def error(self, websocket: WebSocket, message: str, direct: bool = True):
+    async def error(
+        self, websocket: WebSocket, message: str, direct: bool = True
+    ):
         await self.send_direct_event(
             websocket, ErrorEvent(payload=ErrorPayload(message=message))
         )

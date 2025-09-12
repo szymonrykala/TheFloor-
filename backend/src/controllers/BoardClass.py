@@ -21,7 +21,9 @@ class Board:
         """Returns random player with smallest amount of points"""
         min_points = min(len(player.points.value) for player in self.players)
         min_point_players = [
-            player for player in self.players if len(player.points.value) == min_points
+            player
+            for player in self.players
+            if len(player.points.value) == min_points
         ]
         return random.choice(min_point_players)
 
@@ -36,7 +38,9 @@ class Board:
         # Define adjacent coordinates for all player coordinates
         adjacent_coords = set()
         for x, y in player_coords:
-            adjacent_coords.update([(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)])
+            adjacent_coords.update(
+                [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+            )
 
         # Find players with at least one coordinate in adjacent_coords
         adjacent_players = []

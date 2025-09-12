@@ -11,7 +11,9 @@ from src.logger import logger
 class EventsDispatcher:
     def __init__(self, wsm: WSManager):
         self.ws_manager = wsm
-        self._handlers_registry: Dict[str, Tuple[Callable, type[GameEvent]]] = {}
+        self._handlers_registry: Dict[str, Tuple[Callable, type[GameEvent]]] = (
+            {}
+        )
 
     def _default_handler(self, event: GameEvent):
         logger.warning(f"Unhandled WS event: {event.type}", event)
@@ -42,7 +44,9 @@ class EventsDispatcher:
         )
 
         kwds = dict(
-            event=expected_event_model(**event.model_dump()), ws=ws, ev_handler=self
+            event=expected_event_model(**event.model_dump()),
+            ws=ws,
+            ev_handler=self,
         )
 
         handler_args = getfullargspec(handler).args

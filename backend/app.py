@@ -5,11 +5,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import SQLModel
-from src.categories.controler import router as categories_router
+from src.categories.controller import router as categories_router
 from src.database.engine import engine
 from src.frontend.controller import router as views_router
 from src.game.controller import router as games_router
-from src.images.controler import router as images_router
+from src.images.controller import router as images_router
 from src.utils.filesystem import get_frontend_build_path
 
 
@@ -21,7 +21,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="The Floor", lifespan=lifespan, servers=[{"url": "http://127.0.0.1:8000"}]
+    title="The Floor",
+    lifespan=lifespan,
+    servers=[{"url": "http://127.0.0.1:8000"}],
 )
 
 api_v1 = APIRouter(prefix="/api/v1", tags=["v1"])

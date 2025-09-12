@@ -16,6 +16,8 @@ def randomize_player(players: Iterable[GameAssociation]) -> GameAssociation:
 def start_game(game_id: str):
     players = []
 
-    players_with_point = filter(lambda player: len(player.xy_points) < 2, players)
+    players_with_point = filter(
+        lambda player: len(player.xy_points) < 2, players
+    )
 
     # random.choice()

@@ -1,0 +1,2 @@
+black -l 80 ./
+isort --profile black ./
