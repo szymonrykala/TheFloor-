@@ -1,10 +1,10 @@
 from functools import cache
 from json import JSONDecodeError
 
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+from fastapi import WebSocket, WebSocketDisconnect
 from src.controllers.game import Game
 from src.controllers.ws import WSManager
-from src.events.main import GameEvent, PlayersDuelEvent
+from src.events.main import PlayersDuelEvent
 from src.exceptions.ws import AppWSException
 from src.game.context import game_context
 from src.game.controller import router

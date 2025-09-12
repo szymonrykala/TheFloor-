@@ -42,7 +42,9 @@ class GameAssociation(Base, table=True):
     xy_points: str = Field(default=convert_xy_points([]))
 
     @field_serializer("xy_points")
-    def serialize_xy_points(self, points: str) -> List[Dict[Literal["x", "y"], int]]:
+    def serialize_xy_points(
+        self, points: str
+    ) -> List[Dict[Literal["x", "y"], int]]:
         return json.loads(points)
 
     def set_points(self, x: int, y: int):
@@ -66,7 +68,9 @@ class GameAssociation(Base, table=True):
 class _GameData(Base):
     id: str = Field(default_factory=_gen_uid, primary_key=True)
     name: str
-    winner_id: Optional[str] = Field(default=None, foreign_key="gameassociation.id")
+    winner_id: Optional[str] = Field(
+        default=None, foreign_key="gameassociation.id"
+    )
     started: bool = False
     finished: bool = False
     sufler_present: bool = False

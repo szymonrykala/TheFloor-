@@ -1,10 +1,9 @@
 from itertools import chain
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Iterable
 
 from sqlmodel import Session, delete, select
 from src.categories.model import CreateCategoryRequest
-from src.database.engine import engine
 from src.database.models import Category
 from src.questions import service as questions_service
 from src.questions.models import CreateQuestionRequest
@@ -15,34 +14,28 @@ def __get_categories_path() -> Path:
     return get_resources_path() / "categories"
 
 
-def __save(questions: Iterable[Category]):
-    with Session(engine) as session:
-        session.add_all(questions)
-        session.commit()
-
-
-def read_all_categories() -> Sequence[Category]:
+def read_all_categories(db: Session) -> Iterable[Category]:
     stmt = select(Category)
-    with Session(engine) as session:
-        return session.exec(stmt).all()
+    return db.exec(stmt).all()
 
 
-def remove_all():
-    with Session(engine) as session:
-        statement = delete(Category)
-
-        session.exec(statement)  # type: ignore
-        session.commit()
+def remove_all(db: Session):
+    statement = delete(Category)
+    db.exec(statement)  # type: ignore
+    db.commit()
 
 
-def create_categories(data: Iterable[CreateCategoryRequest]):
+def create_categories(db: Session, data: Iterable[CreateCategoryRequest]):
     categories = tuple(
-        Category(name=entry.name, description=entry.description) for entry in data
+        Category(name=entry.name, description=entry.description)
+        for entry in data
     )
-    __save(categories)
+
+    db.add_all(categories)
+    db.commit()
 
 
-def reload_categories_from_disk():
+def reload_categories_from_disk(db: Session):
     # TODO: split to two services
     categories: list[CreateCategoryRequest] = []
     questions: list[CreateQuestionRequest] = []
@@ -78,8 +71,8 @@ def reload_categories_from_disk():
                 )
             )
 
-    questions_service.remove_all()
-    remove_all()
+    questions_service.remove_all(db)
+    remove_all(db)
 
-    create_categories(categories)
-    questions_service.create_question(questions)
+    create_categories(db, categories)
+    questions_service.create_question(db, questions)

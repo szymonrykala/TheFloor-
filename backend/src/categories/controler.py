@@ -1,7 +1,8 @@
 from http import HTTPStatus
-from typing import Sequence
+from typing import Iterable
 
 from fastapi import APIRouter
+from src.database.engine import DbSession
 from src.database.models import Category
 
 from .service import read_all_categories, reload_categories_from_disk
@@ -10,11 +11,11 @@ router = APIRouter(prefix="/categories", tags=["categories"])
 
 
 @router.get("/")
-async def get_all_categories() -> Sequence[Category]:
-    return read_all_categories()
+async def get_all_categories(db: DbSession) -> Iterable[Category]:
+    return read_all_categories(db)
 
 
 @router.post("/reload")
-def reload_categories():
-    reload_categories_from_disk()
+def reload_categories(db: DbSession):
+    reload_categories_from_disk(db)
     return HTTPStatus.NO_CONTENT

@@ -4,6 +4,7 @@ from copy import copy
 from typing import Generator, Optional
 
 from fastapi import WebSocket
+from sqlmodel import Session
 from src.controllers.ws import WSManager
 from src.database.models import Game as GameModel
 from src.database.models import GameAssociation, Question
@@ -18,12 +19,13 @@ from src.events.main import (
 )
 from src.game.service import read_game_associations, update_model
 from src.logger import logger
-from src.questions.service import category_questions_generator
+from src.questions.service import questions_generator
 from src.utils.Player import Player, PlayersGen
 
 
 class Game:
-    def __init__(self, data: GameModel, wsm: WSManager):
+    def __init__(self, db: Session, data: GameModel, wsm: WSManager):
+        self.db = db
         self.data = data
         self.ws_manager = wsm
 
@@ -80,7 +82,9 @@ class Game:
 
         self._challenging_player = Player(event.payload.player_a)
 
-        self.duel_questions = category_questions_generator(event.payload.category)
+        self.duel_questions = questions_generator(
+            self.db, event.payload.category
+        )
 
         self.next_player_generator = PlayersGen(
             self._challenging_player,  # main player
@@ -184,8 +188,8 @@ class Game:
         if self._challenging_player.data.id == looser.data.id:
             winner.data.category_name = looser.data.category_name
 
-        update_model(winner.data)
-        update_model(looser.data)
+        update_model(self.db, winner.data)
+        update_model(self.db, looser.data)
 
         await self.ws_manager.send_event(
             GameEvent(
@@ -202,7 +206,7 @@ class Game:
         if game_winner := self._determine_game_winner():
             self.data.finished = True
             self.data.winner_id = game_winner.id
-            update_model(self.data)
+            update_model(self.db, self.data)
 
             await self.ws_manager.send_event(
                 GameEvent(
@@ -213,7 +217,10 @@ class Game:
 
     def _determine_game_winner(self) -> GameAssociation | None:
         players = list(
-            filter(lambda pl: pl.get_points(), read_game_associations(self.data.id))
+            filter(
+                lambda pl: pl.get_points(),
+                read_game_associations(self.db, self.data.id),
+            )
         )
 
         if len(players) == 1:

@@ -2,6 +2,7 @@ import math
 from random import shuffle
 from typing import List
 
+from sqlmodel import Session
 from src.database.models import GameAssociation
 from src.game.service import update_model
 
@@ -15,7 +16,7 @@ def _define_cols_and_rows(length: int):
     return columns, rows
 
 
-def initiate_board(players: List[GameAssociation]) -> GameBoard:
+def initiate_board(db: Session, players: List[GameAssociation]) -> GameBoard:
     shuffle(players)
 
     columns, rows = _define_cols_and_rows(len(players))
@@ -36,7 +37,7 @@ def initiate_board(players: List[GameAssociation]) -> GameBoard:
                 board[col].append(pl.id if pl else None)
 
             if pl:
-                update_model(pl)
+                update_model(db, pl)
     return board
 
 
