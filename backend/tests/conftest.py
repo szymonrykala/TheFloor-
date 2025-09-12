@@ -1,0 +1,43 @@
+from typing import Generator
+
+import pytest
+from faker import Faker
+from sqlmodel import Session, SQLModel, create_engine, delete
+from src.database import models
+from src.utils.filesystem import get_resources_path
+from tests import faketories
+
+
+@pytest.fixture(scope="session")
+def db_engine():
+    engine = create_engine(f"sqlite:///{get_resources_path()}/test-database.db")
+    SQLModel.metadata.create_all(bind=engine)
+    yield engine
+
+
+@pytest.fixture(scope="session")
+def db(db_engine) -> Generator[Session]:
+    with Session(db_engine) as session:
+        yield session
+
+        session.exec(delete(models.Question))  # type: ignore
+        session.exec(delete(models.Category))  # type: ignore
+        session.exec(delete(models.GameAssociation))  # type: ignore
+        session.exec(delete(models.Game))  # type: ignore
+        session.commit()
+
+
+@pytest.fixture(scope="session")
+def fake():
+    faker = Faker(locale="en_US")
+    yield faker
+
+
+@pytest.fixture(scope="session")
+def questions_factory():
+    yield faketories.QuestionFactory
+
+
+@pytest.fixture(scope="session")
+def categories_factory():
+    yield faketories.CategoryFactory
