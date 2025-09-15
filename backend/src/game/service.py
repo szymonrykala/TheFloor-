@@ -16,12 +16,9 @@ def update_model(db: Session, obj: SQLModel):
 
 def create_game_item(db: Session, name: str) -> str:
     game = Game(name=name)
-    id = game.id
-
     db.add(game)
     db.commit()
-
-    return id
+    return game.id
 
 
 def read_games(db: Session) -> Iterable[Game]:

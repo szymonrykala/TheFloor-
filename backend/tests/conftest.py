@@ -48,6 +48,11 @@ def categories_factory():
     yield faketories.CategoryFactory
 
 
+@pytest.fixture(scope="session")
+def games_factory():
+    yield faketories.GameFactory
+
+
 @pytest.fixture
 def tests_resources_path() -> Path:
     return Path(__file__).parent / "resources"

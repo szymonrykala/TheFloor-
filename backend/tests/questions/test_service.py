@@ -3,7 +3,11 @@ from typing import Generator
 from sqlmodel import Session, select
 from src.database.entities import Question
 from src.questions.models import CreateQuestionRequest
-from src.questions.service import create_question, questions_generator, remove_all
+from src.questions.service import (
+    create_question,
+    questions_generator,
+    remove_all,
+)
 from tests.faketories import QuestionFactory
 
 
