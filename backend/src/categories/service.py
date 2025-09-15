@@ -1,6 +1,6 @@
 from itertools import chain
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Sequence
 
 from sqlmodel import Session, delete, select
 from src.categories.model import CreateCategoryRequest
@@ -14,7 +14,7 @@ def __get_categories_path() -> Path:
     return get_resources_path() / "categories"
 
 
-def read_all_categories(db: Session) -> Iterable[Category]:
+def read_all_categories(db: Session) -> Sequence[Category]:
     stmt = select(Category)
     return db.exec(stmt).all()
 

@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Generator
 
 import pytest
@@ -20,11 +21,15 @@ def db(db_engine) -> Generator[Session]:
     with Session(db_engine) as session:
         yield session
 
-        session.exec(delete(entities.Question))  # type: ignore
-        session.exec(delete(entities.Category))  # type: ignore
-        session.exec(delete(entities.GameAssociation))  # type: ignore
-        session.exec(delete(entities.Game))  # type: ignore
-        session.commit()
+
+@pytest.fixture(scope="function", autouse=True)
+def single_test_lifespan(db: Session):
+    yield
+    db.exec(delete(entities.Question))  # type: ignore
+    db.exec(delete(entities.Category))  # type: ignore
+    db.exec(delete(entities.GameAssociation))  # type: ignore
+    db.exec(delete(entities.Game))  # type: ignore
+    db.commit()
 
 
 @pytest.fixture(scope="session")
@@ -41,3 +46,8 @@ def questions_factory():
 @pytest.fixture(scope="session")
 def categories_factory():
     yield faketories.CategoryFactory
+
+
+@pytest.fixture
+def tests_resources_path() -> Path:
+    return Path(__file__).parent / "resources"
