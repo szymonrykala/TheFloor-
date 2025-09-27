@@ -7,7 +7,8 @@ from .service import get_image_path
 router = APIRouter(prefix="", tags=["images"])
 
 
-@router.get("/categories/{category}/image/{name}")
+@router.get("/categories/{category}/image/{name}")  # TODO to be removed
+@router.get("/categories/{category}/images/{name}")
 async def get_image(category: str, name: str):
     path = get_image_path(category, name)
 

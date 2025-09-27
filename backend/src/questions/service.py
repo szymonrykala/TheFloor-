@@ -1,7 +1,9 @@
 from random import shuffle
 from typing import Generator, Iterable
+from uuid import UUID
 
-from sqlmodel import Session, delete, select
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
 from src.database.entities import Question
 from src.questions.models import CreateQuestionRequest
 
@@ -25,13 +27,13 @@ def create_question(
 
 def remove_all(db: Session):
     statement = delete(Question)
-    db.exec(statement)  # type: ignore
+    db.execute(statement)
     db.commit()
 
 
-def questions_generator(db: Session, category: str) -> Generator[Question]:
-    stmt = select(Question).where(Question.category_name == category)
-    questions = list(db.exec(stmt).all())
+def questions_generator(db: Session, category_id: UUID) -> Generator[Question]:
+    stmt = select(Question).where(Question.category_id == category_id)
+    questions = list(db.scalars(stmt).all())
 
     shuffle(questions)
 

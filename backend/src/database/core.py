@@ -6,7 +6,6 @@ from src.utils.filesystem import get_resources_path
 
 engine = create_engine(f"sqlite:///{get_resources_path()}/database.db")
 
-
 def get_db():
     with Session(engine, autocommit=False) as session:
         yield session

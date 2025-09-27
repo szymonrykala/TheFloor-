@@ -1,6 +1,5 @@
-from faker import Faker
 from sqlmodel import Session, delete, select
-from src.categories import model, service
+from src.categories import service
 from src.database.entities import Category
 from tests.faketories import CategoryFactory
 
@@ -27,24 +26,6 @@ def test_remove_all_categories(
     assert service.remove_all(db) is None
 
     assert len(db.exec(select(Category)).all()) == 0
-
-
-def test_create_categories(db: Session, fake: Faker):
-    data = tuple(
-        model.CreateCategoryRequest(name=fake.name(), description=fake.text(10))
-        for _ in range(2)
-    )
-
-    assert service.create_categories(db, data) is None
-
-    categories = db.exec(select(Category)).all()
-    assert len(categories) == 2
-
-    cat_data = data[0]
-    category = categories[0]
-
-    assert cat_data.name == category.name
-    assert cat_data.description == category.description
 
 
 def test_reload_categories_from_disk(db: Session):

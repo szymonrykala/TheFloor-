@@ -1,6 +1,8 @@
-from pydantic import BaseModel
+from src.common.model import DbModel
 
 
-class CreateCategoryRequest(BaseModel):
+class CategoryData(DbModel):
     name: str
     description: str
+    creator: str | None
+    questions_count: int

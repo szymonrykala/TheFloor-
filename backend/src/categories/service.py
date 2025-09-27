@@ -1,44 +1,32 @@
 from itertools import chain
 from pathlib import Path
-from typing import Iterable, Sequence
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
 
-from sqlmodel import Session, delete, select
-from src.categories.model import CreateCategoryRequest
-from src.database.entities import Category
+from src.database.entities import Category, Question
 from src.questions import service as questions_service
-from src.questions.models import CreateQuestionRequest
 from src.utils.filesystem import get_resources_path
+from . import model
 
 
 def __get_categories_path() -> Path:
     return get_resources_path() / "categories"
 
 
-def read_all_categories(db: Session) -> Sequence[Category]:
+def read_all_categories(db: Session):
     stmt = select(Category)
-    return db.exec(stmt).all()
+    return list(model.CategoryData(**item.dict()) for item in db.scalars(stmt).all())
 
 
 def remove_all(db: Session):
     statement = delete(Category)
-    db.exec(statement)  # type: ignore
-    db.commit()
-
-
-def create_categories(db: Session, data: Iterable[CreateCategoryRequest]):
-    categories = tuple(
-        Category(name=entry.name, description=entry.description)
-        for entry in data
-    )
-
-    db.add_all(categories)
+    db.execute(statement)
     db.commit()
 
 
 def reload_categories_from_disk(db: Session):
-    # TODO: split to two services
-    categories: list[CreateCategoryRequest] = []
-    questions: list[CreateQuestionRequest] = []
+    questions_service.remove_all(db)
+    remove_all(db)
 
     for category_folder in __get_categories_path().iterdir():
         description = "Brak opisu"
@@ -49,12 +37,6 @@ def reload_categories_from_disk(db: Session):
         if (category_folder / "description.txt").exists():
             description = (category_folder / "description.txt").read_text()
 
-        categories.append(
-            CreateCategoryRequest(
-                name=category_folder.name.capitalize(), description=description
-            )
-        )
-
         image_paths = chain(
             *(
                 category_folder.glob(extension, case_sensitive=False)
@@ -62,17 +44,18 @@ def reload_categories_from_disk(db: Session):
             )
         )
 
-        for image in image_paths:
-            questions.append(
-                CreateQuestionRequest(
-                    category_name=category_folder.name.capitalize(),
-                    image_path=image.name,
-                    answer=image.stem,
-                )
-            )
+        category_questions = list(
+            Question(image_name=image.name, answer=image.stem, difficulty=1)
+            for image in image_paths
+        )
 
-    questions_service.remove_all(db)
-    remove_all(db)
+        category = Category(
+            name=category_folder.name.capitalize(),
+            description=description,
+            creator=None,
+            questions_count=len(category_questions),
+            questions=category_questions,
+        )
 
-    create_categories(db, categories)
-    questions_service.create_question(db, questions)
+        db.add(category)
+        db.commit()
